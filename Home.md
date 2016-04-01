@@ -5,5 +5,5 @@
 # Описание технологий
 * [Интеграция на Skype](Technology-Skype)
 * [Проигрыватель фильмов](Technology-Film)
-* Нестандартные кнопки с текстом
-* Кнопки с картинками
+* [Нестандартные кнопки с текстом](Technology-Special_buttons)
+* [Кнопки с картинками](Technology-Paint_buttons)
