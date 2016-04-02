@@ -51,7 +51,7 @@ _Функция записывает в файл лога **$glb_cfg_log_file** 
 ###FileLog_GP
 FileLog_GP() - выдача в лог содержимого GET и POST
 Ничего не возвращает   
-_Функция записывает в файл лога **$glb_cfg_log_file** (смотри [ReadConfig](#readconfig)) содержимое стеков GET и POST_  
+_Функция записывает в файл лога **$glb_cfg_log_file** (смотри [ReadConfig](#readconfig)) содержимое стеков GET и POST._  
 
 ###GetRandomString
 GetRandomString($length) - Генерация случайной строки
@@ -127,6 +127,23 @@ DeleteFile($path) - Удаление файла
 Возвращает **true** или **false** - в случае ошибки.
 _Если задан шаблона командной строки **$glb_cfg_decrypt_file** (смотри [ReadConfig](#readconfig)) - формирует и исполняет соответствующую командную строку. Предполагается в случае использования специальных утилит зачистки файлов._  
 _В противном случае удаляет файл стандартной процедурой._
+
+###LoadFile
+LoadFile($image, $file_name, $data_segment, $data_elem, $data_type, $options, &$spath, &$error)
+* image - имя слота документа в стеке FILES
+* file_name - имя файла документа
+* data_segment - секция данных: client_page, deseases_registry, doctor, prescriptions_registry
+* data_elem - идентификатор объекта-владельца - обычно идентификатор страницы
+* data_type - вид объекта, например, Document, Image, Image_short
+* options - опции управления (пишутся через запятую):
++ create_short_image - создать сокращенную копию картинки
++ relative_path - выдавать относительные пути (по-умолчанию - абсолютные)
+* spath - путь к файлу сокращенной копии
+* error - ошибка соединения
+
+Возвращает путь к полному экземпляру или **false** - в случае ошибки.
+_Формирует и отправляет письмо по адресу, указанному пользователем **user** при регистрации._
+
 
 ###Email
 Email($db, $user, $subject, $text, &$error) - Отправка письма пользователю
