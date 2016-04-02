@@ -13,6 +13,7 @@
 - [EncryptFile](#encryptfile) - Шифрование файла
 - [DecryptFile](#decryptfile) - Расшифровывание файла
 - [DeleteFile](#deletefile) - Удаление файла
+- [LoadFile](#loadfile) - Получение файла с веб-клиента
 - [PrepareImagePath](#prepareimagepath) - Формирование пути для сохранения файла (изображения, документа, ...)
 - [PrepareTmpFolder](#preparetmpfolder) - Формирование пути временного раздела сессии
 - [RemoveTmpFolder](#removetmpfolder) - Очистка и удаление временного раздела сессии
@@ -129,7 +130,7 @@ _Если задан шаблона командной строки **$glb_cfg_d
 _В противном случае удаляет файл стандартной процедурой._
 
 ###LoadFile
-LoadFile($image, $file_name, $data_segment, $data_elem, $data_type, $options, &$spath, &$error)
+LoadFile($image, $file_name, $data_segment, $data_elem, $data_type, $options, &$spath, &$error) - Получение файла с веб-клиента
 * image - имя слота документа в стеке FILES
 * file_name - имя файла документа
 * data_segment - секция данных: client_page, deseases_registry, doctor, prescriptions_registry
