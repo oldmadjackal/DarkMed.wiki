@@ -23,9 +23,9 @@
 
 **Отправка e-mail**
 - [Email](#email) - Отправка письма пользователю
-- [Email_msg_notification](email_msg_notification) - Отправка пользователю уведомления о сообщении
-- [Email_prs_notification](email_prs_notification) - Отправка пользователю уведомления о сделанном назначении
-- [Email_inv_notification](email_inv_notification) - Отправка пользователю уведомления о направленном ему приглашении
+- [Email_msg_notification](#email_msg_notification) - Отправка пользователю уведомления о сообщении
+- [Email_prs_notification](#email_prs_notification) - Отправка пользователю уведомления о сделанном назначении
+- [Email_inv_notification](#email_inv_notification) - Отправка пользователю уведомления о направленном ему приглашении
 
 ###ReadConfig
 ReadConfig() - считывание конфигурационного файла  
