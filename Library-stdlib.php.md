@@ -1,11 +1,15 @@
 ## Состав базовой библиотеки STDLIB.PHP
 
-[FileLog](#filelog) - запись строки в файл лога  
-[FileLog_GP](#filelog_gp) - выдача в лог содержимого GET и POST  
-[GetRandomString](getrandomstring) - Генерация случайной строки  
-[PrepareImagePath](prepareimagepath) - Формирование пути для сохранения файла (изображения, документа, ...)  
-[ReadConfig](#ReadConfig) - считывание конфигурационного файла  
-[ShowLog](#ShowLog) - отображение лога на форме  
++ Функции общего назначения
+- [GetRandomString](getrandomstring) - Генерация случайной строки  
+- [ReadConfig](#ReadConfig) - считывание конфигурационного файла  
++ Отладка и работа с логами
+- [FileLog](#filelog) - запись строки в файл лога
+- [FileLog_GP](#filelog_gp) - выдача в лог содержимого GET и POST
+- [ShowLog](#ShowLog) - отображение лога на форме
++ Работа с файлами
+- [PrepareImagePath](prepareimagepath) - Формирование пути для сохранения файла (изображения, документа, ...)  
+- [PrepareTmpFolder](preparetmpfolder) - Формирование пути временного раздела сессии  
 
 ###ReadConfig
 ReadConfig() - считывание конфигурационного файла  
