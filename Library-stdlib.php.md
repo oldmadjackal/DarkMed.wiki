@@ -10,7 +10,7 @@
 - [ShowLog](#ShowLog) - Отображение лога на форме
 
 **Работа с файлами**
-- [EncryptFile](encryptfile) - Шифрование файла
+- [EncryptFile](#encryptfile) - Шифрование файла
 - [PrepareImagePath](#prepareimagepath) - Формирование пути для сохранения файла (изображения, документа, ...)
 - [PrepareTmpFolder](#preparetmpfolder) - Формирование пути временного раздела сессии
 - [RemoveTmpFolder](#removetmpfolder) - Очистка и удаление временного раздела сессии
