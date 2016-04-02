@@ -137,8 +137,8 @@ LoadFile($image, $file_name, $data_segment, $data_elem, $data_type, $options, &$
 * data_elem - идентификатор объекта-владельца - обычно идентификатор страницы
 * data_type - вид объекта, например, Document, Image, Image_short
 * options - опции управления (пишутся через запятую):
-+ create_short_image - создать сокращенную копию картинки
-+ relative_path - выдавать относительные пути (по-умолчанию - абсолютные)
+    + create_short_image - создать сокращенную копию картинки
+    + relative_path - выдавать относительные пути (по-умолчанию - абсолютные)
 * spath - путь к файлу сокращенной копии
 * error - ошибка соединения
 
