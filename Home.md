@@ -3,8 +3,8 @@
 * Организация системы защиты данных
 
 ## Библиотеки
-* [stdlib.php](Library-stdlib_php) 
-* [common.inc](Library-common_inc)
+* [stdlib.php](Library-stdlib.php) 
+* [common.inc](Library-common.inc)
 * [Внешние библиотеки](Library-external)
 
 ## Описание технологий
