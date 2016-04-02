@@ -14,8 +14,8 @@
 - [PrepareTmpFolder](#preparetmpfolder) - Формирование пути временного раздела сессии
 - [RemoveTmpFolder](#removetmpfolder) - Очистка и удаление временного раздела сессии  
 
-**Работа с файлами**
-- [DbConnect](#dbcConnect) - Присоединение к Базе данных
+**Работа с Базой Данных**
+- [DbConnect](#dbconnect) - Присоединение к Базе данных
 
 ###ReadConfig
 ReadConfig() - считывание конфигурационного файла  
