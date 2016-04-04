@@ -2,7 +2,7 @@
 
 ---
 Если у объекта процедура обработки события совпадает с его **id** (а возможно и не только его), например:  
-    <input type="button" value="Добавить назначение" onclick="NewPrescription();"  id="NewPrescription">
+<input type="button" value="Добавить назначение" onclick="NewPrescription();"  id="NewPrescription">
 при попытке обработки события выдается ошибка _**<Имя процедуры> not a function**_  
 
 ---
