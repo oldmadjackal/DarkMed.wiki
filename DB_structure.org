@@ -43,7 +43,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 |OPTIONS|varchar(256)| | |Специальные права доступа (смотри ниже)|
 |EMAIL_CONFIRM|varchar(1)| |N|Статус подтверждения по e-mail|
 |CODE_CONFIRM|varchar(64)| |N|Код подтверждения, направленный по e-mail|
-|DATE_REG|timestamp| |current_timestamp|Дата регистрации|
+|DATE_REG|timestamp| |current timestamp|Дата регистрации|
 
 
 | *Key* ||
