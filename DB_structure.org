@@ -70,3 +70,4 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 
 | *Key* ||
 |Primary Key|ID|
+|Unique|SESSION|
