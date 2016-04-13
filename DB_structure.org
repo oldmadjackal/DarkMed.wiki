@@ -11,7 +11,7 @@ DOCTOR_NOTES	заметки врача по пациенту
 DOCTOR_PAGE_EXT	дополнительные блоки формуляра врача
 DOCTOR_PAGE_MAIN	главная страница формуляра врача
 MEASUREMENTS	значения контрольных измерений
-MESSAGES	сообщения участникам
+| [[#messages][MESSAGES]] |Сообщения участникам|
 PRESCRIPTIONS_EXT	дополнительные блоки описания назначений
 PRESCRIPTIONS_PAGES	состав назначений пациентам
 PRESCRIPTIONS_REGISTRY	общий реестр назначений
@@ -87,3 +87,22 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 | *Key* ||
 |Primary Key|ID|
 |Unique|OWNER+PAGE+LOGIN|
+
+*** MESSAGES
+Сообщения участникам
+
+| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+|ID|int(11)|not null|auto| |	
+|RECEIVER|varchar(32)|not null| |Получатель → USERS.LOGIN|
+|SENDER|varchar(32)|not null| |Отправитель → USERS.LOGIN|
+|SENT|timestamp||current timestamp |Тайм-штамп отправки|
+|TYPE|varchar(32)|not null | |Тип сообщения → REF_MESSAGES_TYPES|
+|TEXT|varchar(2048)| | |Текст сообщения|
+|COPY|varchar(2048)| | |Копия текста сообщения (шифруется на ключе MSG_KEY отправителя)|
+|DETAILS|varchar(2048)| | |Прилагаемая техническая спецификация|
+|READ|varchar(1)| | |Метка прочтения|
+
+
+| *Key* ||
+|Primary Key|ID|
+|Index|RECEIVER|
