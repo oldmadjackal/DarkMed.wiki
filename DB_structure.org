@@ -1,5 +1,5 @@
 *** Таблицы модели данных
-ACCESS_LIST	реестр управления доступом и ключами
+| [[#access_list][ACCESS_LIST]] |Реестр управления доступом и ключами|
 CLIENT_PAGE_MAIN	главная страница данных клиента
 CLIENT_PAGES	дополнительные страницы данных клиента
 CLIENT_PAGES_EXT	дополнительные блоки данных клиента
@@ -35,7 +35,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 | *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
 |ID|int(11)|not null|auto| |	
 |LOGIN|varchar(32)|not null| |Логин пользователя|
-|PASSWORD|varchar(32)|not null| |Первые 1...5 символы MD5-хэша пароля пользователя|
+|PASSWORD|varchar(32)|not null| |Первые 2...5 символы MD5-хэша пароля пользователя|
 |EMAIL|varchar(128)| | |E-mail пользователя|
 |SIGN_P_KEY|varchar(256)| | |Публичный ключ подписи|
 |SIGN_S_KEY|varchar(256)| | |Секретный ключ подписи|
@@ -63,7 +63,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 
 | *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
 |ID|int(11)|not null|auto| |	
-|LOGIN|varchar(32)|not null| |Логин пользователя|
+|LOGIN|varchar(32)|not null| |Владелец страницы → USERS.LOGIN|
 |SESSION|varchar(32)|not null| |Идентификатор сессии|
 |STARTED|timestamp| |current timestamp|Дата/время регистрации сессии|
 
@@ -71,3 +71,19 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 | *Key* ||
 |Primary Key|ID|
 |Unique|SESSION|
+
+*** ACCESS_LIST
+Реестр управления доступом и ключами
+
+| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+|ID|int(11)|not null|auto| |	
+|OWNER|varchar(32)|not null| |Владелец страницы → USERS.LOGIN|
+|LOGIN|varchar(32)|not null| |Владелец страницы → USERS.LOGIN|
+|PAGE|int(5)|not null| |Номер страницы: 0 – главная страница|
+|CRYPTO|varchar(128)| | |Ключ шифрования страницы, зашифрованный на пароле LOGIN-пользователя|
+|EXT_KEY|varchar(128)| | |Ключ шифрования файлов дополнительных блоков страницы, зашифрованный на пароле LOGIN-пользователя|
+
+
+| *Key* ||
+|Primary Key|ID|
+|Unique|OWNER+PAGE+LOGIN|
