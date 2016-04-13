@@ -17,7 +17,7 @@ PRESCRIPTIONS_PAGES	состав назначений пациентам
 PRESCRIPTIONS_REGISTRY	общий реестр назначений
 RELEASES	список релизов
 RELEASES_READ	список прочитанных релизов
-SESSIONS	список активных сессий пользователей
+| [[#sessions][SESSIONS]] |Список активных сессий пользователей|
 SETS_ELEMENTS	список элементов в составе комплексов назначений
 SETS_REGISTRY	список комплексов назначений
 | [[#users][USERS]] |Реестр пользователей|
@@ -57,3 +57,16 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 |Executor|Исполнитель назначений (тренер, медсестра)|
 |Support|Техническая поддержка|
 |Tester|Тестовый пользователь|
+
+*** SESSIONS
+Список активных сессий пользователей
+
+| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+|ID|int(11)|not null|auto| |	
+|LOGIN|varchar(32)|not null| |Логин пользователя|
+|SESSION|varchar(32)|not null| |Идентификатор сессии|
+|STARTED|timestamp| |current timestamp|Дата/время регистрации сессии|
+
+
+| *Key* ||
+|Primary Key|ID|
