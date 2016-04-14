@@ -1,6 +1,6 @@
 *** Таблицы модели данных
 | [[#access_list][ACCESS_LIST]] |Реестр управления доступом и ключами|
-CLIENT_PAGE_MAIN	главная страница данных клиента
+| [[#client_page_main][CLIENT_PAGE_MAIN]] |Карточка клиента|
 CLIENT_PAGES	дополнительные страницы данных клиента
 CLIENT_PAGES_EXT	дополнительные блоки данных клиента
 CALLBACK_MSG	сообщения обратной связи от пользователей
@@ -106,3 +106,20 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 | *Key* ||
 |Primary Key|ID|
 |Index|RECEIVER|
+
+*** CLIENT_PAGE_MAIN
+Карточка клиента
+
+| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+|ID|int(11)|not null|auto| |	
+|OWNER|varchar(32)|not null| |Владелец страницы → USERS.LOGIN|
+|CHECK|varchar(128)|not null| |Контрольная строка проверки шифрования|
+|NAME_F|varchar(128)| |current timestamp |Фамилия|
+|NAME_I|varchar(128)| | |Имя|
+|NAME_O|varchar(128)| | |Отчество|
+|REMARK|varchar(2048)| | |Примечание|
+
+
+| *Key* ||
+|Primary Key|ID|
+|Index|OWNER|
