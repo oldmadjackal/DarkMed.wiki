@@ -1,7 +1,8 @@
 *** Таблицы модели данных
 | [[#access_list][ACCESS_LIST]] |Реестр управления доступом и ключами|
 | [[#client_page_main][CLIENT_PAGE_MAIN]] |Карточка клиента|
-CLIENT_PAGES	дополнительные страницы данных клиента
+| [[#client_pages][CLIENT_PAGES]] |Дополнительные страницы данных клиента|
+
 CLIENT_PAGES_EXT	дополнительные блоки данных клиента
 CALLBACK_MSG	сообщения обратной связи от пользователей
 DISEASES_EXT	дополнительные блоки описания назначений
@@ -111,7 +112,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 Карточка клиента
 
 | *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
-|ID|int(11)|not null|auto| |	
+|ID|int(11)|not null|auto| |
 |OWNER|varchar(32)|not null| |Владелец страницы → USERS.LOGIN|
 |CHECK|varchar(128)|not null| |Контрольная строка проверки шифрования|
 |NAME_F|varchar(128)| |current timestamp |Фамилия|
@@ -123,3 +124,23 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 | *Key* ||
 |Primary Key|ID|
 |Index|OWNER|
+
+*** CLIENT_PAGES
+Дополнительные страницы данных клиента
+
+| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+|ID|int(11)|not null|auto| |
+|OWNER|varchar(32)|not null| |Владелец страницы → USERS.LOGIN|
+|PAGE|int(5)|not null| |Номер страницы|
+|TYPE|varchar(16)|not null|client |Тип страницы: client, prescription|
+|CREATOR|varchar(32)|not null| |Создатель страницы → USERS.LOGIN|
+|CHECK|varchar(128)|not null| |Контрольная строка проверки шифрования|
+|TITLE|varchar(512)|not null| |Заголовок страницы|
+|REMARK|varchar(2048)| | |Примечание|
+|PUBLISHED|varchar(1)| | |Метка опубликования страницы|
+|PRESENTATION|varchar(32)| | |Режим отображения: LIST, TILES|
+
+
+| *Key* ||
+|Primary Key|ID|
+|Unique|OWNER+PAGE|
