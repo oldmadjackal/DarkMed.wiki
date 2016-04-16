@@ -14,7 +14,7 @@ DISEASES_REGISTRY	общий реестр назначений
 MEASUREMENTS	значения контрольных измерений
 | [[#messages][MESSAGES]] |Сообщения участникам|
 PRESCRIPTIONS_EXT	дополнительные блоки описания назначений
-PRESCRIPTIONS_PAGES	состав назначений пациентам
+| [[#prescriptions_pages][PRESCRIPTIONS_PAGES]] |Состав назначений пациентам|
 PRESCRIPTIONS_REGISTRY	общий реестр назначений
 RELEASES	список релизов
 RELEASES_READ	список прочитанных релизов
@@ -240,3 +240,23 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 | *Key* ||
 |Primary Key|ID|
 |Unique|OWNER+CLIENT|
+
+*** DOCTOR_NOTES
+Заметки врача по пациенту
+
+| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+|ID|int(11)|not null|auto| |
+|OWNER|varchar(32)|not null| |Владелец страницы → USERS.LOGIN|
+|PAGE|int(5)|not null| |Номер страницы|
+|ORDER_NUM|int(5)|not null| |Порядковый номер в списке|
+|PRESCRIPTION_ID|varchar(512)| | |Идентификатор назначения → PRESCRIPTIONS_REGISTRY.ID|
+|NAME|varchar(512)| | |Название назначения|
+|REMARK|varchar(512)| | |Примечание|
+|TYPE|varchar(32)| | |Тип  назначения → PRESCRIPTIONS_REGISTRY.TYPE|
+|REFERENCE|int(11)|not null|0|Ссылочный идентификатор|
+
+
+| *Key* ||
+|Primary Key|ID|
+|Index|OWNER+PAGE|
+|Index|REFERENCE|
