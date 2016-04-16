@@ -241,8 +241,8 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 |Primary Key|ID|
 |Unique|OWNER+CLIENT|
 
-*** DOCTOR_NOTES
-Заметки врача по пациенту
+*** PRESCRIPTIONS_PAGES
+Состав назначений пациентам
 
 | *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
 |ID|int(11)|not null|auto| |
