@@ -7,7 +7,7 @@
 CALLBACK_MSG	сообщения обратной связи от пользователей
 DISEASES_EXT	дополнительные блоки описания назначений
 DISEASES_REGISTRY	общий реестр назначений
-DOCTOR_CERTIFICATES	квалификационные документы врача
+| [[#doctor_certificates][DOCTOR_CERTIFICATES]] |Квалификационные документы врача|
 DOCTOR_NOTES	заметки врача по пациенту
 DOCTOR_PAGE_EXT	дополнительные блоки формуляра врача
 | [[#doctor_page_main][DOCTOR_PAGE_MAIN]] |Формуляр врача|
@@ -181,3 +181,27 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 | *Key* ||
 |Primary Key|ID|
 |Unique|OWNER|
+
+*** DOCTOR_CERTIFICATES
+Квалификационные документы врача
+
+| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+|ID|int(11)|not null|auto| |
+|OWNER|varchar(32)|not null| |Владелец сертификата → USERS.LOGIN|
+|CONFIRMED|varchar(1)|not null|N |Флаг подтверждения правомочности|
+|ORDER_NUM|int(5)|not null| |Порядковый номер в списке|
+|KIND|varchar(128)| | |Специальность → REF_CERT_KINDS|
+|ISSUER|varchar(128)| | |Выдавшая организация → REF_CERT_ISSUERS|
+|REQUICITES|varchar(32)| | |Серия, номер документа|
+|ISSUE_DATE|varchar(16)| | |Дата выдачи|
+|EXP_DATE|varchar(16)| | |Срок действия|
+|DESC|varchar(1024)| | |Описание|
+|WWW_LINK|varchar(512)| | |Ссылка для электронных сертификатов|
+|IMAGE_1|varchar(128)| | |Файл картинки 1|
+|IMAGE_1_S|varchar(128)| | |Файл картинки 1, сокращенный вариант|
+|IMAGE_2|varchar(128)| | |Файл картинки 2|
+|IMAGE_2_S|varchar(128)| | |Файл картинки 2, сокращенный вариант|
+
+| *Key* ||
+|Primary Key|ID|
+|Index|OWNER+ORDER_NUM|
