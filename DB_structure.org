@@ -18,7 +18,7 @@ MEASUREMENTS	значения контрольных измерений
 RELEASES	список релизов
 RELEASES_READ	список прочитанных релизов
 | [[#sessions][SESSIONS]] |Список активных сессий пользователей|
-SETS_ELEMENTS	список элементов в составе комплексов назначений
+| [[#sets_elements][SETS_ELEMENTS]] |Список элементов в составе комплексов назначений|
 | [[#sets_registry][SETS_REGISTRY]] |Список комплексов назначений|
 | [[#users][USERS]] |Реестр пользователей|
 
@@ -279,7 +279,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 |Primary Key|ID|
 
 *** PRESCRIPTIONS_EXT
-Список комплексов назначений
+Дополнительные блоки описания назначений
 
 | *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
 |ID|int(11)|not null|auto| |
@@ -311,3 +311,18 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 | *Key* ||
 |Primary Key|ID|
 |Index|USER|
+
+*** SETS_ELEMENTS
+Общий реестр заболеваний
+
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
+|ID|int(11)|not null|auto| |
+|SET_ID|int(11)|not null| |Идентификатор набора→ SET_REGISTRY|
+|ORDER_NUM|int(5)|not null| |Порядковый номер в списке|
+|PRESCRIPTION_ID|varchar(512)| | |Идентификатор назначения → PRESCRIPTIONS_REGISTRY.ID|
+|REMARK|varchar(512)| | |Примечание|
+
+
+| *Key* ||
+|Primary Key|ID|
+|Index|SET_ID|
