@@ -15,7 +15,7 @@
 | [[#prescriptions_ext][PRESCRIPTIONS_EXT]] |Дополнительные блоки описания назначений|
 | [[#prescriptions_pages][PRESCRIPTIONS_PAGES]] |Состав назначений пациентам|
 | [[#prescriptions_registry][PRESCRIPTIONS_REGISTRY]] |Общий реестр назначений|
-RELEASES	список релизов
+| [[#releases][RELEASES]] |Список релизов|
 RELEASES_READ	список прочитанных релизов
 | [[#sessions][SESSIONS]] |Список активных сессий пользователей|
 | [[#sets_elements][SETS_ELEMENTS]] |Список элементов в составе комплексов назначений|
@@ -392,6 +392,19 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 |STATUS|varchar(32)| | |Статус обработки сообщения|
 |REMARK|varchar(1024)| | |Результат обработки сообщения|
 
+
+| *Key* ||
+|Primary Key|ID|
+
+*** RELEASES
+Список релизов
+
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
+|ID|int(11)|not null|auto| |
+|CREATED|timestamp|not null|current timestamp |Дата создания|
+|TYPES|varchar(128)| | |Перечень типов пользователей, подлежащих оповещению|
+|TITLE|varchar(256)|not null| |Название|
+|NOTES|varchar(128)| | |Название файла описания релиза|
 
 | *Key* ||
 |Primary Key|ID|
