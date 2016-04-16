@@ -13,7 +13,7 @@ DISEASES_REGISTRY	общий реестр назначений
 | [[#doctor_page_main][DOCTOR_PAGE_MAIN]] |Формуляр врача|
 MEASUREMENTS	значения контрольных измерений
 | [[#messages][MESSAGES]] |Сообщения участникам|
-PRESCRIPTIONS_EXT	дополнительные блоки описания назначений
+| [[#prescriptions_ext][PRESCRIPTIONS_EXT]] |Дополнительные блоки описания назначений|
 | [[#prescriptions_pages][PRESCRIPTIONS_PAGES]] |Состав назначений пациентам|
 | [[#prescriptions_registry][PRESCRIPTIONS_REGISTRY]] |Общий реестр назначений|
 RELEASES	список релизов
@@ -277,3 +277,22 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 
 | *Key* ||
 |Primary Key|ID|
+
+*** PRESCRIPTIONS_EXT
+Список комплексов назначений
+
+| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+|ID|int(11)|not null|auto| |
+|PRESCRIPTION_ID|int(11)|not null| |Идентификатор назначения → PRESCRIPTION_REGISTRY|
+|ORDER_NUM|int(5)|not null| |Порядковый номер|
+|USER|varchar(32)|not null| |Добавивший пользователь → USERS.LOGIN|
+|TYPE|varchar(16)|not null|client |Тип блока: Text, Image, Link, File|
+|REMARK|varchar(2048)| | |Текстовой комментарий|
+|FILE|varchar(128)| | |Путь к файлу|
+|SHORT_FILE|varchar(128)| | |Путь к файлу сокращенной картинки|
+|WWW_LINK|varchar(512)| | |Ссылка на внешнее описание|
+
+
+| *Key* ||
+|Primary Key|ID|
+|Index|PRESCRIPTION_ID+ORDER_NUM|
