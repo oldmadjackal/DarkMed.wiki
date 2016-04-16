@@ -9,7 +9,7 @@ DISEASES_EXT	дополнительные блоки описания назна
 DISEASES_REGISTRY	общий реестр назначений
 | [[#doctor_certificates][DOCTOR_CERTIFICATES]] |Квалификационные документы врача|
 DOCTOR_NOTES	заметки врача по пациенту
-DOCTOR_PAGE_EXT	дополнительные блоки формуляра врача
+| [[#doctor_pages_ext][DOCTOR_PAGES_EXT]] |Дополнительные блоки формуляра врача|
 | [[#doctor_page_main][DOCTOR_PAGE_MAIN]] |Формуляр врача|
 MEASUREMENTS	значения контрольных измерений
 | [[#messages][MESSAGES]] |Сообщения участникам|
@@ -205,3 +205,21 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 | *Key* ||
 |Primary Key|ID|
 |Index|OWNER+ORDER_NUM|
+
+*** DOCTOR_PAGES_EXT
+Дополнительные блоки формуляра врача
+
+| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+|ID|int(11)|not null|auto| |
+|PAGE_ID|int(11)|not null| |Идентификатор страницы → DOCTOR_PAGE_MAIN|
+|ORDER_NUM|int(5)|not null| |Порядковый номер|
+|TYPE|varchar(16)|not null|client |Тип блока: Text, Image, Link, File|
+|REMARK|varchar(2048)| | |Текстовой комментарий|
+|FILE|varchar(128)| | |Путь к файлу|
+|SHORT_FILE|varchar(128)| | |Путь к файлу сокращенной картинки|
+|WWW_LINK|varchar(512)| | |Ссылка на внешнее описание|
+
+
+| *Key* ||
+|Primary Key|ID|
+|Index|PAGE_ID+ORDER_NUM|
