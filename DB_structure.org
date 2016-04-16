@@ -2,8 +2,8 @@
 | [[#access_list][ACCESS_LIST]] |Реестр управления доступом и ключами|
 | [[#client_page_main][CLIENT_PAGE_MAIN]] |Карточка клиента|
 | [[#client_pages][CLIENT_PAGES]] |Дополнительные страницы данных клиента|
+| [[#client_pages_ext][CLIENT_PAGES_EXT]] |Дополнительные блоки данных клиента|
 
-CLIENT_PAGES_EXT	дополнительные блоки данных клиента
 CALLBACK_MSG	сообщения обратной связи от пользователей
 DISEASES_EXT	дополнительные блоки описания назначений
 DISEASES_REGISTRY	общий реестр назначений
@@ -144,3 +144,21 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 | *Key* ||
 |Primary Key|ID|
 |Unique|OWNER+PAGE|
+
+*** CLIENT_PAGES_EXT
+Дополнительные блоки данных клиента
+
+| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+|ID|int(11)|not null|auto| |
+|PAGE_ID|int(11)|not null| |Идентификатор страницы → CLIENT_PAGES|
+|ORDER_NUM|int(5)|not null| |Порядковый номер|
+|TYPE|varchar(16)|not null|client |Тип блока: Text, Image, Link, File|
+|REMARK|varchar(2048)| | |Текстовой комментарий|
+|FILE|varchar(128)| | |Путь к файлу|
+|SHORT_FILE|varchar(128)| | |Путь к файлу сокращенной картинки|
+|WWW_LINK|varchar(512)| | |Ссылка на внешнее описание|
+
+
+| *Key* ||
+|Primary Key|ID|
+|Unique|PAGE_ID+ORDER_NUM|
