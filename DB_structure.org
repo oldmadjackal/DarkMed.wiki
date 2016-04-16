@@ -10,7 +10,7 @@ DISEASES_REGISTRY	общий реестр назначений
 | [[#doctor_notes][DOCTOR_NOTES]] |Заметки врача по пациенту|
 | [[#doctor_pages_ext][DOCTOR_PAGES_EXT]] |Дополнительные блоки формуляра врача|
 | [[#doctor_page_main][DOCTOR_PAGE_MAIN]] |Формуляр врача|
-MEASUREMENTS	значения контрольных измерений
+| [[#measurements][MEASUREMENTS]] |Значения контрольных измерений|
 | [[#messages][MESSAGES]] |Сообщения участникам|
 | [[#prescriptions_ext][PRESCRIPTIONS_EXT]] |Дополнительные блоки описания назначений|
 | [[#prescriptions_pages][PRESCRIPTIONS_PAGES]] |Состав назначений пациентам|
@@ -319,10 +319,26 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 |ID|int(11)|not null|auto| |
 |SET_ID|int(11)|not null| |Идентификатор набора→ SET_REGISTRY|
 |ORDER_NUM|int(5)|not null| |Порядковый номер в списке|
-|PRESCRIPTION_ID|varchar(512)| | |Идентификатор назначения → PRESCRIPTIONS_REGISTRY.ID|
+|PRESCRIPTION_ID|varchar(512)|not null| |Идентификатор назначения → PRESCRIPTIONS_REGISTRY.ID|
 |REMARK|varchar(512)| | |Примечание|
 
 
 | *Key* ||
 |Primary Key|ID|
 |Index|SET_ID|
+
+*** MEASUREMENTS
+Значения контрольных измерений
+
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
+|ID|int(11)|not null|auto| |
+|PAGE_ID|int(11)|not null| |Идентификатор страницы → CLIENT_PAGES|
+|MEASURMENT_ID|int(11)|not null| |Идентификатор измерения → PRESCRIPTIONS_PAGES.REFERENCE|
+|CHECKED|timestamp|not null|current timestamp |Время/дата измерения|
+|VALUE|varchar(64)| | |Значение|
+
+
+| *Key* ||
+|Primary Key|ID|
+|Index|MEASURMENT_ID|
+|Index|PAGE_ID|
