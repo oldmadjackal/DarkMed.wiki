@@ -10,7 +10,7 @@ DISEASES_REGISTRY	общий реестр назначений
 DOCTOR_CERTIFICATES	квалификационные документы врача
 DOCTOR_NOTES	заметки врача по пациенту
 DOCTOR_PAGE_EXT	дополнительные блоки формуляра врача
-DOCTOR_PAGE_MAIN	главная страница формуляра врача
+| [[#doctor_page_main][DOCTOR_PAGE_MAIN]] |Формуляр врача|
 MEASUREMENTS	значения контрольных измерений
 | [[#messages][MESSAGES]] |Сообщения участникам|
 PRESCRIPTIONS_EXT	дополнительные блоки описания назначений
@@ -162,3 +162,22 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 | *Key* ||
 |Primary Key|ID|
 |Unique|PAGE_ID+ORDER_NUM|
+
+*** DOCTOR_PAGE_MAIN
+Формуляр врача
+
+| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+|ID|int(11)|not null|auto| |
+|OWNER|varchar(32)|not null|N|Владелец страницы → USERS.LOGIN|
+|CONFIRMED|varchar(1)| | |Флаг подтверждения доступа к роли|
+|NAME_F|varchar(128)| |current timestamp |Фамилия|
+|NAME_I|varchar(128)| | |Имя|
+|NAME_O|varchar(128)| | |Отчество|
+|SPECIALITY|varchar(256)| | |Специальность (список кодов) → REF_DOCTOR_SPECIALITIES|
+|REMARK|varchar(2048)| | |Примечание|
+|PORTRAIT|varchar(128)| | |Имя файла портрета|
+
+
+| *Key* ||
+|Primary Key|ID|
+|Unique|OWNER|
