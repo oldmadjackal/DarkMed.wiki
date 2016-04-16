@@ -406,6 +406,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 |TITLE|varchar(256)|not null| |Название|
 |NOTES|varchar(128)| | |Название файла описания релиза|
 
+
 | *Key* ||
 |Primary Key|ID|
 
@@ -416,6 +417,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 |RELEASE_ID|int(11)|not null| |→ RELEASES|
 |USER|varchar(32)|not null| |Пользователь → USERS.LOGIN|
 |TIME_MARK|timestamp|not null|current timestamp|Временная метка|
+
 
 | *Key* ||
 |Index|RELEASE_ID+USER|
