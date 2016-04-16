@@ -4,8 +4,8 @@
 | [[#client_pages][CLIENT_PAGES]] |Дополнительные страницы данных клиента|
 | [[#client_pages_ext][CLIENT_PAGES_EXT]] |Дополнительные блоки данных клиента|
 CALLBACK_MSG	сообщения обратной связи от пользователей
-DISEASES_EXT	дополнительные блоки описания назначений
-| [[#deseases_registry][DISEASES_REGISTRY]] |Общий реестр назначений|
+| [[#deseases_ext][DISEASES_EXT]] |Дополнительные блоки описания заболеваний|
+| [[#deseases_registry][DISEASES_REGISTRY]] |Общий реестр заболеваний|
 | [[#doctor_certificates][DOCTOR_CERTIFICATES]] |Квалификационные документы врача|
 | [[#doctor_notes][DOCTOR_NOTES]] |Заметки врача по пациенту|
 | [[#doctor_pages_ext][DOCTOR_PAGES_EXT]] |Дополнительные блоки формуляра врача|
@@ -360,7 +360,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 |Primary Key|ID|
 
 *** DESEASES_EXT
-Дополнительные блоки описания назначений
+Дополнительные блоки описания заболеваний
 
 | *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
 |ID|int(11)|not null|auto| |
