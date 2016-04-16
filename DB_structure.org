@@ -3,7 +3,7 @@
 | [[#client_page_main][CLIENT_PAGE_MAIN]] |Карточка клиента|
 | [[#client_pages][CLIENT_PAGES]] |Дополнительные страницы данных клиента|
 | [[#client_pages_ext][CLIENT_PAGES_EXT]] |Дополнительные блоки данных клиента|
-CALLBACK_MSG	сообщения обратной связи от пользователей
+| [[#callback_msg][CALLBACK_MSG]] |Сообщения обратной связи от пользователей|
 | [[#deseases_ext][DISEASES_EXT]] |Дополнительные блоки описания заболеваний|
 | [[#deseases_registry][DISEASES_REGISTRY]] |Общий реестр заболеваний|
 | [[#doctor_certificates][DOCTOR_CERTIFICATES]] |Квалификационные документы врача|
@@ -377,3 +377,21 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 | *Key* ||
 |Primary Key|ID|
 |Index|DESEASES_ID+ORDER_NUM|
+
+*** CALLBACK_MSG
+Сообщения обратной связи от пользователей
+
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
+|ID|int(11)|not null|auto| |
+|CREATED|timestamp|not null|current timestamp |Дата создания сообщения|
+|SESSION|varchar(32)| | |Сессия→ SESSIONS|
+|USER|varchar(32)| | |Пользователь→ USERS.LOGIN|
+|CATEGORY|varchar(32)|not null| |Категория сообщения|
+|FORM|varchar(32)| | |Имя диалоговой формы|
+|MESSAGE|varchar(1024)| | |Текст сообщения|
+|STATUS|varchar(32)| | |Статус обработки сообщения|
+|REMARK|varchar(1024)| | |Результат обработки сообщения|
+
+
+| *Key* ||
+|Primary Key|ID|
