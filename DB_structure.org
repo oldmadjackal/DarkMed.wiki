@@ -33,7 +33,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 *** USERS
 Реестр пользователей
 
-| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
 |ID|int(11)|not null|auto| |	
 |LOGIN|varchar(32)|not null| |Логин пользователя|
 |PASSWORD|varchar(32)|not null| |Первые 2...5 символы MD5-хэша пароля пользователя|
@@ -62,7 +62,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 *** SESSIONS
 Список активных сессий пользователей
 
-| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
 |ID|int(11)|not null|auto| |	
 |LOGIN|varchar(32)|not null| |Владелец страницы → USERS.LOGIN|
 |SESSION|varchar(32)|not null| |Идентификатор сессии|
@@ -76,7 +76,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 *** ACCESS_LIST
 Реестр управления доступом и ключами
 
-| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
 |ID|int(11)|not null|auto| |	
 |OWNER|varchar(32)|not null| |Владелец страницы → USERS.LOGIN|
 |LOGIN|varchar(32)|not null| |Владелец страницы → USERS.LOGIN|
@@ -92,7 +92,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 *** MESSAGES
 Сообщения участникам
 
-| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
 |ID|int(11)|not null|auto| |	
 |RECEIVER|varchar(32)|not null| |Получатель → USERS.LOGIN|
 |SENDER|varchar(32)|not null| |Отправитель → USERS.LOGIN|
@@ -111,7 +111,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 *** CLIENT_PAGE_MAIN
 Карточка клиента
 
-| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
 |ID|int(11)|not null|auto| |
 |OWNER|varchar(32)|not null| |Владелец страницы → USERS.LOGIN|
 |CHECK|varchar(128)|not null| |Контрольная строка проверки шифрования|
@@ -128,7 +128,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 *** CLIENT_PAGES
 Дополнительные страницы данных клиента
 
-| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
 |ID|int(11)|not null|auto| |
 |OWNER|varchar(32)|not null| |Владелец страницы → USERS.LOGIN|
 |PAGE|int(5)|not null| |Номер страницы|
@@ -148,7 +148,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 *** CLIENT_PAGES_EXT
 Дополнительные блоки данных клиента
 
-| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
 |ID|int(11)|not null|auto| |
 |PAGE_ID|int(11)|not null| |Идентификатор страницы → CLIENT_PAGES|
 |ORDER_NUM|int(5)|not null| |Порядковый номер|
@@ -166,7 +166,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 *** DOCTOR_PAGE_MAIN
 Формуляр врача
 
-| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
 |ID|int(11)|not null|auto| |
 |OWNER|varchar(32)|not null|N|Владелец страницы → USERS.LOGIN|
 |CONFIRMED|varchar(1)| | |Флаг подтверждения доступа к роли|
@@ -185,7 +185,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 *** DOCTOR_CERTIFICATES
 Квалификационные документы врача
 
-| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
 |ID|int(11)|not null|auto| |
 |OWNER|varchar(32)|not null| |Владелец сертификата → USERS.LOGIN|
 |CONFIRMED|varchar(1)|not null|N |Флаг подтверждения правомочности|
@@ -202,6 +202,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 |IMAGE_2|varchar(128)| | |Файл картинки 2|
 |IMAGE_2_S|varchar(128)| | |Файл картинки 2, сокращенный вариант|
 
+
 | *Key* ||
 |Primary Key|ID|
 |Index|OWNER+ORDER_NUM|
@@ -209,7 +210,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 *** DOCTOR_PAGES_EXT
 Дополнительные блоки формуляра врача
 
-| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
 |ID|int(11)|not null|auto| |
 |PAGE_ID|int(11)|not null| |Идентификатор страницы → DOCTOR_PAGE_MAIN|
 |ORDER_NUM|int(5)|not null| |Порядковый номер|
@@ -227,7 +228,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 *** DOCTOR_NOTES
 Заметки врача по пациенту
 
-| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
 |ID|int(11)|not null|auto| |
 |OWNER|varchar(32)| | |Владелец страницы → USERS.LOGIN|
 |CLIENT|varchar(32)| | |Пациент → USERS.LOGIN|
@@ -244,7 +245,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 *** PRESCRIPTIONS_PAGES
 Состав назначений пациентам
 
-| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
 |ID|int(11)|not null|auto| |
 |OWNER|varchar(32)|not null| |Владелец страницы → USERS.LOGIN|
 |PAGE|int(5)|not null| |Номер страницы|
@@ -264,7 +265,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 *** PRESCRIPTIONS_REGISTRY
 Состав назначений пациентам
 
-| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
 |ID|int(11)|not null|auto| |
 |USER|varchar(32)|not null| |Добавивший пользователь → USERS.LOGIN|
 |TYPE|varchar(32)|not null| |Тип назначения → REF_PRESCRIPTIONS_TYPES|
@@ -281,7 +282,7 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 *** PRESCRIPTIONS_EXT
 Список комплексов назначений
 
-| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
 |ID|int(11)|not null|auto| |
 |PRESCRIPTION_ID|int(11)|not null| |Идентификатор назначения → PRESCRIPTION_REGISTRY|
 |ORDER_NUM|int(5)|not null| |Порядковый номер|
@@ -296,3 +297,4 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 | *Key* ||
 |Primary Key|ID|
 |Index|PRESCRIPTION_ID+ORDER_NUM|
+
