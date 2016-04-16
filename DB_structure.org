@@ -8,7 +8,7 @@ CALLBACK_MSG	сообщения обратной связи от пользов�
 DISEASES_EXT	дополнительные блоки описания назначений
 DISEASES_REGISTRY	общий реестр назначений
 | [[#doctor_certificates][DOCTOR_CERTIFICATES]] |Квалификационные документы врача|
-DOCTOR_NOTES	заметки врача по пациенту
+| [[#doctor_notes][DOCTOR_NOTES]] |Заметки врача по пациенту|
 | [[#doctor_pages_ext][DOCTOR_PAGES_EXT]] |Дополнительные блоки формуляра врача|
 | [[#doctor_page_main][DOCTOR_PAGE_MAIN]] |Формуляр врача|
 MEASUREMENTS	значения контрольных измерений
@@ -223,3 +223,20 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 | *Key* ||
 |Primary Key|ID|
 |Index|PAGE_ID+ORDER_NUM|
+
+*** DOCTOR_NOTES
+Заметки врача по пациенту
+
+| *Поле* | *Тип* | *not Null* | *По-умолчанию* | *Описание* |
+|ID|int(11)|not null|auto| |
+|OWNER|varchar(32)| | |Владелец страницы → USERS.LOGIN|
+|CLIENT|varchar(32)| | |Пациент → USERS.LOGIN|
+|CHECK|varchar(128)| | |Контрольная строка проверки шифрования|
+|CATEGORY|varchar(128)| | |Категория|
+|REMARK|varchar(2048)| | |Примечание|
+|DESEASES|varchar(512)| | |Перечень кодов заболеваний → DESEASES_REGISTRY|
+
+
+| *Key* ||
+|Primary Key|ID|
+|Unique|OWNER+CLIENT|
