@@ -23,7 +23,7 @@
 ###TransitContext
 TransitContext(action, context, text) - Чтение/Запись контекстных переменных  
 * action - операция: save, restore
-* context - контекстная переменная: password, session, value, callback
+* context - контекстная переменная: password, session, value, callback, user
 * text - сохраняемое значение
 
 Возвращает - для **restore** - значение переменной  
