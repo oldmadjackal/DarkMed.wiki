@@ -3,7 +3,6 @@
 | [[#client_page_main][CLIENT_PAGE_MAIN]] |Карточка клиента|
 | [[#client_pages][CLIENT_PAGES]] |Дополнительные страницы данных клиента|
 | [[#client_pages_ext][CLIENT_PAGES_EXT]] |Дополнительные блоки данных клиента|
-
 CALLBACK_MSG	сообщения обратной связи от пользователей
 DISEASES_EXT	дополнительные блоки описания назначений
 DISEASES_REGISTRY	общий реестр назначений
@@ -20,7 +19,7 @@ RELEASES	список релизов
 RELEASES_READ	список прочитанных релизов
 | [[#sessions][SESSIONS]] |Список активных сессий пользователей|
 SETS_ELEMENTS	список элементов в составе комплексов назначений
-SETS_REGISTRY	список комплексов назначений
+| [[#sets_registry][SETS_REGISTRY]] |Список комплексов назначений|
 | [[#users][USERS]] |Реестр пользователей|
 
 *** Справочники
@@ -298,3 +297,17 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 |Primary Key|ID|
 |Index|PRESCRIPTION_ID+ORDER_NUM|
 
+*** SETS_REGISTRY
+Список комплексов назначений
+
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
+|ID|int(11)|not null|auto| |
+|USER|varchar(32)|not null| |Пользователь-владелец → USERS.LOGIN|
+|NAME|varchar(128)|not null| |Название|
+|DESCRIPTION|varchar(2048)| | |Описание|
+|DESEASES|varchar(512)| | |Перечень кодов заболеваний → DESEASES_REGISTRY|
+
+
+| *Key* ||
+|Primary Key|ID|
+|Index|USER|
