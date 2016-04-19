@@ -27,12 +27,13 @@
 | [[#users][USERS]] |Реестр пользователей|
 
 *** Справочники
-REF_CERT_ISSUERS	перечень «выдавателей» квалификационных документов
-REF_CERT_KINDS	перечень видов квалификационных документов
-REF_DOCTOR_SPECIALITIES	перечень возможных специальностей врача
-REF_MESSAGES_TYPES	перечень возможных типов сообщений
-REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
+| [[#ref_cert_issuers][REF_CERT_ISSUERS]] |Перечень «выдавателей» квалификационных документов|
+| [[#ref_cert_kind][REF_CERT_KINDS]] |Перечень видов квалификационных документов|
+| [[#ref_doctor_specialities][REF_DOCTOR_SPECIALITIES]] |Перечень возможных специальностей врача|
+| [[#ref_messages_types][REF_MESSAGES_TYPES]] |Перечень возможных типов сообщений|
+| [[#ref_prescriptions_types][REF_PRESCRIPTIONS_TYPES]] |Перечень категорий назначений|
 
+	
 *** USERS
 Реестр пользователей
 
@@ -425,3 +426,102 @@ REF_PRESCRIPTIONS_TYPES	перечень категорий назначений
 
 | *Key* ||
 |Index|RELEASE_ID+USER|
+
+*** REF_CERT_ISSUERS
+Перечень «выдавателей» квалификационных документов
+
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
+|CODE|varchar(32)|not null| |Код «выдавателя»|
+|LANGUAGE|varchar(16)|not null| |Язык описания|
+|NAME|varchar(128)|not null| |Название|
+
+
+| *Key* ||
+|Unique|CODE+LANGUAGE|
+
+
+| *CODE* |  | *NAME* |
+|HE_1MGMU|RU|Первый Московский государственный медицинский университет имени И.М. Сеченова|
+|HE_MGMSU|RU|Московский государственный медико-стоматологический университет|
+|HE_RNIMU|RU|Российский национальный исследовательский медицинский университет имени Н.И. Пирогова|
+
+*** REF_CERT_KINDS
+Перечень видов квалификационных документов
+
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
+|CODE|varchar(32)|not null| |Код вида документа|
+|LANGUAGE|varchar(16)|not null| |Язык описания|
+|NAME|varchar(128)|not null| |Название|
+
+
+| *Key* ||
+|Unique|CODE+LANGUAGE|
+
+
+| *CODE* |  | *NAME* |
+|HE_DIPLOM|RU|Диплом о высшем образовании|
+
+*** REF_DOCTOR_SPECIALITIES
+Перечень возможных специальностей врача
+
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
+|CODE|varchar(32)|not null| |Код специальности|
+|LANGUAGE|varchar(16)|not null| |Язык описания|
+|NAME|varchar(128)|not null| |Название|
+
+
+| *Key* ||
+|Unique|CODE+LANGUAGE|
+
+
+| *CODE* |  | *NAME* |
+|Cosmetologist|RU|Косметолог|
+|Nurse|RU|Медсестра|
+|Physiatrist|RU|Физиотерапевт|
+|Rehabilitionist|RU|Реабилитолог|
+|Therapeutist|RU|Терапевт|
+|Traumatologist|RU|Травматолог|
+
+*** REF_MESSAGES_TYPES
+Перечень возможных типов сообщений
+
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
+|CODE|varchar(32)|not null| |Код типа сообщения|
+|LANGUAGE|varchar(16)|not null| |Язык описания|
+|NAME|varchar(128)|not null| |Название|
+
+
+| *Key* ||
+|Unique|CODE+LANGUAGE|
+
+
+| *CODE* |  | *NAME* |
+|Cosmetologist|RU|Косметолог|
+|CHAT_MESSAGE|RU|Сообщение|
+|CLIENT_ACCESS_INVITE|RU|Приглашение от пациента|
+|CLIENT_PRESCRIPTIONS_ALERT|RU|Сделано назначение|
+
+*** REF_PRESCRIPTIONS_TYPES
+Перечень категорий назначений
+
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
+|CODE|varchar(32)|not null| |Код категории назначения|
+|LANGUAGE|varchar(16)|not null| |Язык описания|
+|NAME|varchar(128)|not null| |Название|
+|ICON|varchar(128)|not null| |Файл иконки|
+
+
+| *Key* ||
+|Unique|CODE+LANGUAGE|
+
+
+| *CODE* |  | *NAME* | *ICON* |
+|exercise|RU|Упражнение|images/madjackal.gif|
+|exploration|RU|Исследование|images/madjackal.gif|
+|measurement|RU|Контрольное измерение|images/madjackal.gif|
+|operation|RU|Операция|images/madjackal.gif|
+|others|RU|Прочее|images/madjackal.gif|
+|pharmacotherapy|RU|Лекарственная терапия|images/madjackal.gif|
+|test|RU|Анализ|images/madjackal.gif|
+|treatment|RU|Процедура|images/madjackal.gif|
+|unregistered|RU|Вне Регистра|images/madjackal.gif|
