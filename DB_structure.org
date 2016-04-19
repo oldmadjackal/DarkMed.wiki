@@ -496,7 +496,6 @@
 
 
 | *CODE* |  | *NAME* |
-|Cosmetologist|RU|Косметолог|
 |CHAT_MESSAGE|RU|Сообщение|
 |CLIENT_ACCESS_INVITE|RU|Приглашение от пациента|
 |CLIENT_PRESCRIPTIONS_ALERT|RU|Сделано назначение|
