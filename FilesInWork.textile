@@ -4,3 +4,4 @@ h2. Файлы в работе
 client_prescr_edit.php
 doctor_clients.php
 set_edit.php
+prescriptions_select.php
