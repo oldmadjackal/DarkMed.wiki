@@ -6,3 +6,7 @@ doctor_clients.php
 set_edit.php
 prescriptions_select.php
 set_view.php
+
+Павел #101
+stdlib.php
+
