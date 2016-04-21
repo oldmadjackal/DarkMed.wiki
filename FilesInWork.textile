@@ -3,7 +3,7 @@ h2. Файлы в работе
 Павел #101 - DONE
 stdlib.php
 
-Павел #79
+Павел #79 - DONE
 client_prescr_edit.php
 doctor_clients.php
 set_edit.php
