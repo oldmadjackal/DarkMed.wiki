@@ -5,4 +5,4 @@ client_prescr_edit.php
 doctor_clients.php
 set_edit.php
 prescriptions_select.php
-set_details_any.php
+set_view.php
