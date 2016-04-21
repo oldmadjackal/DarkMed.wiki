@@ -1,12 +1,11 @@
 h2. Файлы в работе
 
+Павел #101 - DONE
+stdlib.php
+
 Павел #79
 client_prescr_edit.php
 doctor_clients.php
 set_edit.php
 prescriptions_select.php
 set_view.php
-
-Павел #101
-stdlib.php
-
