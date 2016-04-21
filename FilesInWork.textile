@@ -6,6 +6,6 @@ stdlib.php
 Павел #79 - DONE
 client_prescr_edit.php
 doctor_clients.php
-set_edit.php
 prescriptions_select.php
+set_edit.php
 set_view.php
