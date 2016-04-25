@@ -1,3 +1,7 @@
 h2. Файлы в работе
 
+Liz #69 
+common.css
+client_card.php
+doctor_card.php
 
