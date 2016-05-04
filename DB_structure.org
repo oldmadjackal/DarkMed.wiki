@@ -2,7 +2,9 @@
 *Вписывает ниже номера задач, в которых подробно описывает желаемое изменение БД:*
 
 *#111*  
+
 В таблице MESSAGES добавлено поле DONE VARCHAR(1) - признак обработки
+В таблице REF_MESSAGES_TYPES добавлено значение CLIENT_ACCESS_PAGES - RU - Передача данных
 
 *** Таблицы модели данных
 | [[#access_list][ACCESS_LIST]] |Реестр управления доступом и ключами|
@@ -501,6 +503,7 @@
 | *CODE* |  | *NAME* |
 |CHAT_MESSAGE|RU|Сообщение|
 |CLIENT_ACCESS_INVITE|RU|Приглашение от пациента|
+|CLIENT_ACCESS_PAGES|RU|Передача данных|
 |CLIENT_PRESCRIPTIONS_ALERT|RU|Сделано назначение|
 
 *** REF_PRESCRIPTIONS_TYPES
