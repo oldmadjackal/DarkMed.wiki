@@ -25,9 +25,11 @@
 
 **Отправка e-mail**
 - [Email](#email) - Отправка письма пользователю
+- [Email_acc_notification](#email_acc_notification) - Отправка пользователю уведомления о принятии его приглашения
+- [Email_inv_notification](#email_inv_notification) - Отправка пользователю уведомления о направленном ему приглашении
 - [Email_msg_notification](#email_msg_notification) - Отправка пользователю уведомления о сообщении
 - [Email_prs_notification](#email_prs_notification) - Отправка пользователю уведомления о сделанном назначении
-- [Email_inv_notification](#email_inv_notification) - Отправка пользователю уведомления о направленном ему приглашении
+- [Email_rej_notification](#email_rej_notification) - Отправка пользователю уведомления об отклонении его приглашения
 
 ---
 ---
@@ -220,4 +222,26 @@ Email_inv_notification($db, $user, &$error) - Отправка пользова�
 
 Возвращает **true** или **false** - в случае ошибки.  
 _По шаблону **InviteNotification.html** формирует и отправляет письмо по адресу, указанному пользователем **user** при регистрации._  
+_Шаблон письма должен находится в папке **$glb_cfg_email_forms** (смотри [ReadConfig](#readconfig))._
+
+---
+###Email_acc_notification
+Email_acc_notification($db, $user, &$error) - Отправка пользователю уведомления о принятии его приглашения
+* db - дескриптор базы данных (**DbConnect**) 
+* user - логин получателя письма
+* error - ошибка соединения
+
+Возвращает **true** или **false** - в случае ошибки.  
+_По шаблону **AcceptInviteNotification.html** формирует и отправляет письмо по адресу, указанному пользователем **user** при регистрации._  
+_Шаблон письма должен находится в папке **$glb_cfg_email_forms** (смотри [ReadConfig](#readconfig))._
+
+---
+###Email_rej_notification
+Email_rej_notification($db, $user, &$error) - Отправка пользователю уведомления об отклонении его приглашения
+* db - дескриптор базы данных (**DbConnect**) 
+* user - логин получателя письма
+* error - ошибка соединения
+
+Возвращает **true** или **false** - в случае ошибки.  
+_По шаблону **RejectInviteNotification.html** формирует и отправляет письмо по адресу, указанному пользователем **user** при регистрации._  
 _Шаблон письма должен находится в папке **$glb_cfg_email_forms** (смотри [ReadConfig](#readconfig))._
