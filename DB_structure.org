@@ -117,6 +117,7 @@
 | *Key* ||
 |Primary Key|ID|
 |Index|RECEIVER|
+|Index|RECEIVER+TYPE|
 
 *** CLIENT_PAGE_MAIN
 Карточка клиента
