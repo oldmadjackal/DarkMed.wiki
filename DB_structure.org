@@ -36,6 +36,7 @@
 | [[#ref_cert_kind][REF_CERT_KINDS]] |Перечень видов квалификационных документов|
 | [[#ref_doctor_specialities][REF_DOCTOR_SPECIALITIES]] |Перечень возможных специальностей врача|
 | [[#ref_messages_types][REF_MESSAGES_TYPES]] |Перечень возможных типов сообщений|
+| [[#ref_prescriptions_keywords][REF_PRESCRIPTIONS_KEYWORDS]] |Перечень ключевых слов назначений|
 | [[#ref_prescriptions_types][REF_PRESCRIPTIONS_TYPES]] |Перечень категорий назначений|
 
 	
@@ -507,6 +508,16 @@
 |CLIENT_ACCESS_INVITE|RU|Приглашение от пациента|
 |CLIENT_ACCESS_PAGES|RU|Передача данных|
 |CLIENT_PRESCRIPTIONS_ALERT|RU|Сделано назначение|
+
+
+*** REF_PRESCRIPTIONS_KEYWORDS
+Перечень ключевых слов назначений
+
+| *Поле* | *Тип* | *not Null* | *По ум.* | *Описание* |
+|CODE|varchar(32)|not null| |Код ключевого слова назначения|
+|LANGUAGE|varchar(16)|not null| |Язык описания|
+|NAME|varchar(128)|not null| |Собственно ключевое слово|
+
 
 *** REF_PRESCRIPTIONS_TYPES
 Перечень категорий назначений
