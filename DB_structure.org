@@ -286,6 +286,7 @@
 |DESCRIPTION|varchar(2048)| | |Основное описание|
 |WWW_LINK|varchar(512)| | |Основная ссылка на внешнее описание|
 |DESEASES|varchar(512)| | |Перечень кодов заболеваний → DESEASES_REGISTRY|
+|KEYWORDS|varchar(128)| | |Список ключевых слов → REF_PRESCRIPTIONS_KEYWORDS|
 
 
 | *Key* ||
