@@ -131,6 +131,7 @@
 |NAME_I|varchar(128)| | |Имя|
 |NAME_O|varchar(128)| | |Отчество|
 |REMARK|varchar(2048)| | |Примечание|
+|ANATOMY|varchar(256)| | |Анатомическая схема|
 
 
 | *Key* ||
@@ -248,6 +249,7 @@
 |CATEGORY|varchar(128)| | |Категория|
 |REMARK|varchar(2048)| | |Примечание|
 |DESEASES|varchar(512)| | |Перечень кодов заболеваний → DESEASES_REGISTRY|
+|ANATOMY|varchar(256)| | |Анатомическая схема|
 
 
 | *Key* ||
