@@ -1,3 +1,3 @@
 ### Интеграция с проигрывателем фильмов
 
-Тэг <video> - http://htmlbook.ru/html/video
+Тэг video - http://htmlbook.ru/html/video
